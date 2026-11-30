@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.remote.webdriver import WebDriver
-from base_page import BasePage
+from pages.base_page import BasePage
 from locators import profile_page_locators as loc
 from dotenv import load_dotenv
 
