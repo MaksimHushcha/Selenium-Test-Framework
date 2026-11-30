@@ -8,6 +8,7 @@ from pages.product_page import ProductPage
 from pages.contact_page import ContactPage
 from pages.login_page import LoginPage
 from pages.registration_page import RegistrationPage
+from pages.profile_page import Profile
 
 
 @pytest.fixture
@@ -48,3 +49,8 @@ def login_page(driver):
 @pytest.fixture
 def registration_page(driver):
     return RegistrationPage(driver)
+
+
+@pytest.fixture
+def profile_page(driver):
+    return Profile(driver)

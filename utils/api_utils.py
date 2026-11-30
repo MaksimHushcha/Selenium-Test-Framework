@@ -46,6 +46,18 @@ def get_measuring_items_for_comparison() -> list:
     except (KeyError, TypeError) as e:
         raise Exception(f"API data structure error: missing or invalid keys. Details: {e}")
 
+
+class Profile:
+    def __init__(self):
+        self.api = ApiRequest()
+        self.token = AuthManager.get_access_token()
+
+    def get_me(self):
+        me_data = self.api.get(endpoint="users/me",
+                                      headers={"Authorization": f"Bearer {self.token}"}).json_data
+        return me_data
+
+
 class FavoritesAPI:
 
     def __init__(self):

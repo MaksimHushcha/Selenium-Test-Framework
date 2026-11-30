@@ -5,6 +5,7 @@ from selenium.common import TimeoutException
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support.color import Color
 from selenium.webdriver.support.wait import WebDriverWait
+from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.support import expected_conditions as EC
 
 class BasePage:
@@ -24,6 +25,9 @@ class BasePage:
             print("Page failed to load within the timeout period.")
         return self
 
+    def reload(self):
+        self.driver.refresh()
+
     def get_expected_page_url(self):
         return f"{self.base_url}{self.endpoint}"
 
@@ -33,7 +37,7 @@ class BasePage:
     def is_user_on_expected_page(self):
         try:
             self.wait.until(EC.url_to_be(self.get_expected_page_url()))
-            self.driver.execute_script('return document.readyState;')
+            self.wait_for_page_stability()
             return True
         except TimeoutException:
             return False
@@ -68,7 +72,12 @@ class BasePage:
     def fill_field(self, locator: tuple[str,str], text: str):
         self.locate_element(locator).send_keys(text)
         return self
-    
+
+    def clear_field(self, locator: tuple[str,str]):
+        field_to_clear = self.locate_element(locator)
+        field_to_clear.clear()
+        return self
+
 
     def get_hex_color_of_element(self, css_property: str, locator: tuple[str,str] = None,
                                  element: WebElement = None) -> str | None:
@@ -89,6 +98,13 @@ class BasePage:
     def wait_for_text_presence(self, locator: tuple[str,str]):
         self.wait_for_element_visibility(locator)
         self.wait.until_not(EC.text_to_be_present_in_element(locator, ""))
+        return self
+
+    def wait_for_page_stability(self, timeout: float = 5.0):
+        WebDriverWait(self.driver, timeout).until(
+            lambda driver: driver.execute_script("return document.readyState") == "complete"
+            if isinstance(driver, WebDriver) else False
+        )
         return self
 
     def is_element_visible(self, locator: tuple[str,str]):

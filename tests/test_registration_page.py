@@ -7,8 +7,6 @@ from fixtures.pages_fixtures import registration_page
 from utils import helpers
 
 
-
-
 def test_account_registration_with_all_correct_data(registration_page, login_page):
     registration_page.load()
     registration_data = registration_page.fill_all_registration_data()
@@ -55,4 +53,6 @@ def test_password_strength_is_enforced(registration_page, login_page):
     password_strength_class = registration_page.get_password_strength()
     assert password_strength_class == "excellent", f"Password is not marked as excellent : {registration_data}"
 
-# the number of tests for registration form alone is too big
+
+"""the number of tests for registration form alone is too big, not really covering all of them cause the framework
+is for demonstrational purposes really """
