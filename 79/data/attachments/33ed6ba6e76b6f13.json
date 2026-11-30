@@ -1,0 +1,9 @@
+{
+  "auth-token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwOTEvdXNlcnMvbG9naW4iLCJpYXQiOjE3OTYwNzM0MTAsImV4cCI6MTc5NjA3MzcxMCwibmJmIjoxNzk2MDczNDEwLCJqdGkiOiI0YkNSc3ZKZkhERzFxcjg3Iiwic3ViIjoiMDFNOFE1MDNXMkQyVDRDS1gzUUcyNFkxU0oiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3Iiwicm9sZSI6InVzZXIifQ.XO5aP-xwFLc3BXGrs2nToKbwPXmk2kDYRvmAzCmLe8Q",
+  "clear": {},
+  "getItem": {},
+  "key": {},
+  "length": 1,
+  "removeItem": {},
+  "setItem": {}
+}
