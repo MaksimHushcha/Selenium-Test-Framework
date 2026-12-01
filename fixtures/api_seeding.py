@@ -1,5 +1,6 @@
 import os
 import dotenv
+import jwt
 import pytest
 from utils import api_utils
 dotenv.load_dotenv()
@@ -13,13 +14,6 @@ def get_available_product_id():
 @pytest.fixture
 def get_two_product_ids():
     return api_utils.get_a_random_valid_product_id(amount_of_items=2)
-
-
-@pytest.fixture
-def authenticated_user(driver):
-    token = api_utils.AuthManager.get_access_token()
-    driver.get(f"{os.getenv('BASE_URL')}contact")
-    driver.execute_script(f"window.localStorage.setItem('auth-token', '{token}')")
 
 
 @pytest.fixture
@@ -51,3 +45,30 @@ def clear_favorites():
     favorites.clear_favorites()
     yield
     favorites.clear_favorites()
+
+
+# accounts are automatically deleted after a few minutes, used for some internal testing
+@pytest.fixture
+def create_random_account() -> tuple[str, str]:
+    credentials = api_utils.AuthManager.create_account()
+    return credentials
+
+
+@pytest.fixture
+def authenticated_as_random_user(driver, create_random_account):
+    email, password = create_random_account
+    try:
+        response_body = api_utils.AuthManager.login(email, password)
+        token = response_body.json_data.get("access_token")
+    except jwt.InvalidTokenError:
+        print("Invalid token")
+    driver.get(f"{os.getenv('BASE_URL')}contact")
+    driver.execute_script(f"window.localStorage.setItem('auth-token', '{token}')")
+    return email, password, token
+
+
+@pytest.fixture
+def authenticated_user(driver):
+    token = api_utils.AuthManager.get_access_token()
+    driver.get(f"{os.getenv('BASE_URL')}contact")
+    driver.execute_script(f"window.localStorage.setItem('auth-token', '{token}')")

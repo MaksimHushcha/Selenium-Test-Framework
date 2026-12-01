@@ -22,11 +22,14 @@ EMAIL_ADDRESS = (By.CSS_SELECTOR, "[data-test=email]")
 UPDATE_PROFILE_BUTTON = (By.CSS_SELECTOR, "[data-test=update-profile-submit]")
 
 
-PASSWORD_LOCATOR = (By.CSS_SELECTOR, "[data-test=password]")
-NEW_PASSWORD_CONFIRM_LOCATOR = (By.CSS_SELECTOR, "[data-test=new-password]")
+PASSWORD_LOCATOR = (By.CSS_SELECTOR, "[data-test=current-password]")
+NEW_PASSWORD_LOCATOR = (By.CSS_SELECTOR, "[data-test=new-password]")
+NEW_PASSWORD_CONFIRM_LOCATOR = (By.CSS_SELECTOR, "[data-test=new-password-confirm]")
 SHOW_PASSWORD = (By.CLASS_NAME, "btn-outline-secondary")
+SUBMIT_PASSWORD_CHANGE = (By.CSS_SELECTOR, "[data-test=change-password-submit]")
 PASSWORD_STRENGTH_LOCATOR = (By.CLASS_NAME, "strength-bar")
 PASSWORD_STRENGTH_FILL = (By.CLASS_NAME, "fill")
+ALERT_SUCCESS = (By.CLASS_NAME, "alert-success")
 
 # ASSUMED AS CORRECT, CAUSE EVERYTHING ELSE MIRRORS REGISTRATION
 REGISTRATION_ERROR_LOCATOR = (By.CSS_SELECTOR, "[data-test=register-error]")

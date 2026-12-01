@@ -6,6 +6,8 @@ import jwt
 from requests import ConnectionError
 from utils.api_router import ApiRequest, ApiResponse
 from dotenv import load_dotenv
+from faker import Faker
+fake = Faker()
 
 load_dotenv()
 
@@ -50,11 +52,10 @@ def get_measuring_items_for_comparison() -> list:
 class Profile:
     def __init__(self):
         self.api = ApiRequest()
-        self.token = AuthManager.get_access_token()
 
-    def get_me(self):
+    def get_me(self, token):
         me_data = self.api.get(endpoint="users/me",
-                                      headers={"Authorization": f"Bearer {self.token}"}).json_data
+                                      headers={"Authorization": f"Bearer {token}"}).json_data
         return me_data
 
 
@@ -133,19 +134,36 @@ class AuthManager:
         request_body = json.dumps(request_body)
         try:
             response_body = api.post(endpoint="users/login", data=request_body)
-            return response_body
         except ConnectionError as e:
             raise Exception(f"Error fetching login: {e}")
+        return response_body
 
 
-    # def does_user_exist(self, email, password):
-    #     retry_count = 0
-    #     retry_backoff = 1
-    #     while retry_count < 2:
-    #         response = self.login(email, password)
-    #         if response.status_code == 200 and isinstance(response.json_data, dict) and len(response.json_data.get("access_token", "")) > 1:
-    #             return True
-    #         retry_count += 1
-    #         time.sleep(retry_backoff)
-    #         retry_backoff +=1
-    #     return False
+    @classmethod
+    def create_account(cls) -> tuple [str, str]:
+
+        generated_email = fake.unique.email()
+        generated_password = fake.password(length=14)
+        api = ApiRequest()
+        request_body = {"first_name": fake.first_name(),
+                        "last_name": fake.last_name(),
+                        "dob": fake.date(end_datetime="-18y"),
+                        "phone": fake.msisdn(),
+                        "email": generated_email,
+                        "password": generated_password,
+                        "address": {"street": fake.street_address(),
+                                    "city": fake.city(),
+                                    "state": fake.state(),
+                                    "country": "US",
+                                    "postal_code": fake.postcode()}
+                        }
+        request_body = json.dumps(request_body)
+        try:
+            response_body = api.post(endpoint="users/register", data=request_body)
+        except ConnectionError as e:
+            raise RuntimeError(f"Failed creating account due to connection error: {e}") from e
+        data = getattr(response_body, "json_data", None) or {}
+        if data.get("email") != generated_email:
+            raise RuntimeError(f"Error creating account; unexpected response: {data}")
+
+        return generated_email, generated_password

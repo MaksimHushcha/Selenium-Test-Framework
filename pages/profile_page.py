@@ -103,6 +103,21 @@ class Profile(BasePage):
         self.fill_field(loc.PASSWORD_LOCATOR, password)
         return self
 
+    def input_new_password(self, new_password: str):
+        self.fill_field(loc.NEW_PASSWORD_LOCATOR, new_password)
+        return self
+
+    def input_confirm_new_password(self, confirm_new_password: str):
+        self.fill_field(loc.NEW_PASSWORD_CONFIRM_LOCATOR, confirm_new_password)
+        return self
+
+    def submit_password_change(self):
+        self.click_by_locator(loc.SUBMIT_PASSWORD_CHANGE)
+
+    def get_password_confirmation_notification(self):
+        return self.locate_element(loc.ALERT_SUCCESS).text
+
+
     def update_profile(self):
         self.click_by_locator(loc.UPDATE_PROFILE_BUTTON)
         return self
