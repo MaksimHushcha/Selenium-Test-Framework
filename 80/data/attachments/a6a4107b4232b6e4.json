@@ -1,0 +1,45 @@
+{
+  "current_url": "http://localhost:4200/contact",
+  "page_title": "Contact Us - Practice Software Testing - Toolshop - v5.0",
+  "window_size": {
+    "width": 1920,
+    "height": 1080
+  },
+  "viewport_size": {
+    "height": 937,
+    "width": 1920
+  },
+  "capabilities": {
+    "acceptInsecureCerts": false,
+    "browserName": "chrome",
+    "browserVersion": "158.0.8127.36",
+    "chrome": {
+      "chromedriverVersion": "158.0.8127.36 (14d6f648e8cd7ad750a4044200ce94d3321be260-refs/branch-heads/8127@{#1691})",
+      "userDataDir": "/tmp/org.chromium.Chromium.scoped_dir.dWWsEG"
+    },
+    "fedcm:accounts": true,
+    "goog:chromeOptions": {
+      "debuggerAddress": "localhost:34343"
+    },
+    "goog:processID": 4523,
+    "networkConnectionEnabled": false,
+    "pageLoadStrategy": "normal",
+    "platformName": "linux",
+    "proxy": {},
+    "setWindowRect": true,
+    "strictFileInteractability": false,
+    "timeouts": {
+      "implicit": 0,
+      "pageLoad": 300000,
+      "script": 30000
+    },
+    "unhandledPromptBehavior": "dismiss and notify",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "webauthn:extension:cmtgKey": true,
+    "webauthn:extension:credBlob": true,
+    "webauthn:extension:largeBlob": true,
+    "webauthn:extension:minPinLength": true,
+    "webauthn:extension:prf": true,
+    "webauthn:virtualAuthenticators": true
+  }
+}
